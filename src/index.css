@@ -1,0 +1,84 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 11%;
+
+    --primary: 82 37% 36%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 60 14% 97%;
+    --secondary-foreground: 0 0% 11%;
+
+    --muted: 60 14% 97%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 60 14% 97%;
+    --accent-foreground: 0 0% 11%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 91%;
+    --input: 0 0% 91%;
+    --ring: 82 37% 36%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 60 14% 97%;
+    --sidebar-foreground: 0 0% 11%;
+    --sidebar-primary: 82 37% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 60 10% 93%;
+    --sidebar-accent-foreground: 0 0% 11%;
+    --sidebar-border: 0 0% 91%;
+    --sidebar-ring: 82 37% 36%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-white text-gray-900 font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background-color: rgba(107, 127, 58, 0.2);
+  color: #2C2C2C;
+}
