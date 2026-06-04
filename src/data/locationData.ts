@@ -33,7 +33,7 @@ export const locations: Location[] = [
     orderUrl: 'https://pressed-myer-centre.square.site',
     lat: -34.9229,
     lng: 138.6027,
-    image: 'https://d64gsuwffb70l.cloudfront.net/699da0d3c1cface47b7cb493_1773395015741_f4c864c1.png',
+    image: '/myer.jpeg',
     hours: [
       { day: 'Monday', hours: '8:00am – 5:30pm' },
       { day: 'Tuesday', hours: '8:00am – 5:30pm' },
