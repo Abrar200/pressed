@@ -22,10 +22,6 @@ const OrderOnline: React.FC = () => {
     return loc.hours[idx]?.hours || 'Closed';
   };
 
-  const handleOrderClick = (loc: typeof locations[0]) => {
-    window.open(loc.orderUrl, '_blank', 'noopener,noreferrer');
-  };
-
   // Only open (non-coming-soon) locations for the "call to order" section
   const openLocations = locations.filter(l => !l.comingSoon);
 
@@ -141,7 +137,6 @@ const OrderOnline: React.FC = () => {
                     <>
                       {/* Order on Square Button */}
                       <button
-                        onClick={() => handleOrderClick(loc)}
                         className="w-full py-4 bg-[#6B7F3A] text-white font-bold rounded-xl hover:bg-[#5a6d30] transition-all flex items-center justify-center gap-3 group/btn"
                       >
                         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
