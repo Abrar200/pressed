@@ -22,6 +22,9 @@ const LocationSelector: React.FC<LocationSelectorProps> = ({ variant = 'header',
   }, []);
 
   const handleSelect = (id: string) => {
+    // Don't allow selecting a coming-soon location
+    const loc = locations.find(l => l.id === id);
+    if (loc?.comingSoon) return;
     setSelectedLocationId(id);
     setOpen(false);
     onSelect?.(id);
@@ -39,23 +42,39 @@ const LocationSelector: React.FC<LocationSelectorProps> = ({ variant = 'header',
         {locations.map(loc => (
           <button
             key={loc.id}
-            onClick={() => handleSelect(loc.id)}
+            onClick={() => !loc.comingSoon && handleSelect(loc.id)}
+            disabled={!!loc.comingSoon}
             className={`p-5 rounded-2xl border-2 text-left transition-all ${
-              selectedLocationId === loc.id
+              loc.comingSoon
+                ? 'border-gray-200 bg-gray-50 opacity-70 cursor-not-allowed'
+                : selectedLocationId === loc.id
                 ? 'border-[#6B7F3A] bg-[#6B7F3A]/5 shadow-md'
                 : 'border-gray-200 hover:border-[#6B7F3A]/40 hover:shadow-sm'
             }`}
           >
             <div className="flex items-start gap-3">
               <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
-                selectedLocationId === loc.id ? 'bg-[#6B7F3A] text-white' : 'bg-[#6B7F3A]/10 text-[#6B7F3A]'
+                loc.comingSoon
+                  ? 'bg-gray-200 text-gray-400'
+                  : selectedLocationId === loc.id
+                  ? 'bg-[#6B7F3A] text-white'
+                  : 'bg-[#6B7F3A]/10 text-[#6B7F3A]'
               }`}>
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <h3 className={`font-bold ${selectedLocationId === loc.id ? 'text-[#6B7F3A]' : 'text-gray-900'}`}>
-                  {loc.name}
-                </h3>
+                <div className="flex items-center gap-2">
+                  <h3 className={`font-bold ${
+                    loc.comingSoon ? 'text-gray-400' : selectedLocationId === loc.id ? 'text-[#6B7F3A]' : 'text-gray-900'
+                  }`}>
+                    {loc.name}
+                  </h3>
+                  {loc.comingSoon && (
+                    <span className="text-[10px] font-bold bg-amber-100 text-amber-600 px-1.5 py-0.5 rounded-full">
+                      Coming Soon
+                    </span>
+                  )}
+                </div>
                 <p className="text-gray-500 text-sm mt-0.5">{loc.address}</p>
                 <p className="text-gray-400 text-sm">{loc.addressLine2}</p>
               </div>
@@ -86,14 +105,26 @@ const LocationSelector: React.FC<LocationSelectorProps> = ({ variant = 'header',
             {locations.map(loc => (
               <button
                 key={loc.id}
-                onClick={() => handleSelect(loc.id)}
-                className={`w-full text-left px-4 py-3 hover:bg-[#6B7F3A]/5 transition-colors flex items-center gap-3 ${
-                  selectedLocationId === loc.id ? 'bg-[#6B7F3A]/10 text-[#6B7F3A]' : 'text-gray-700'
+                onClick={() => !loc.comingSoon && handleSelect(loc.id)}
+                disabled={!!loc.comingSoon}
+                className={`w-full text-left px-4 py-3 transition-colors flex items-center gap-3 ${
+                  loc.comingSoon
+                    ? 'opacity-50 cursor-not-allowed text-gray-400'
+                    : selectedLocationId === loc.id
+                    ? 'bg-[#6B7F3A]/10 text-[#6B7F3A] hover:bg-[#6B7F3A]/10'
+                    : 'text-gray-700 hover:bg-[#6B7F3A]/5'
                 }`}
               >
                 <MapPin className="w-4 h-4 flex-shrink-0" />
-                <div>
-                  <div className="font-medium text-sm">{loc.name}</div>
+                <div className="flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="font-medium text-sm">{loc.name}</span>
+                    {loc.comingSoon && (
+                      <span className="text-[10px] font-bold bg-amber-100 text-amber-600 px-1.5 py-0.5 rounded-full">
+                        Coming Soon
+                      </span>
+                    )}
+                  </div>
                   <div className="text-xs text-gray-400">{loc.address}, {loc.addressLine2}</div>
                 </div>
               </button>
@@ -125,23 +156,41 @@ const LocationSelector: React.FC<LocationSelectorProps> = ({ variant = 'header',
           {locations.map(loc => (
             <button
               key={loc.id}
-              onClick={() => handleSelect(loc.id)}
-              className={`w-full text-left px-4 py-3 hover:bg-[#6B7F3A]/5 transition-colors flex items-center gap-3 ${
-                selectedLocationId === loc.id ? 'bg-[#6B7F3A]/10' : ''
+              onClick={() => !loc.comingSoon && handleSelect(loc.id)}
+              disabled={!!loc.comingSoon}
+              className={`w-full text-left px-4 py-3 transition-colors flex items-center gap-3 ${
+                loc.comingSoon
+                  ? 'opacity-50 cursor-not-allowed'
+                  : selectedLocationId === loc.id
+                  ? 'bg-[#6B7F3A]/10 hover:bg-[#6B7F3A]/10'
+                  : 'hover:bg-[#6B7F3A]/5'
               }`}
             >
               <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${
-                selectedLocationId === loc.id ? 'bg-[#6B7F3A] text-white' : 'bg-gray-100 text-gray-500'
+                loc.comingSoon
+                  ? 'bg-gray-100 text-gray-400'
+                  : selectedLocationId === loc.id
+                  ? 'bg-[#6B7F3A] text-white'
+                  : 'bg-gray-100 text-gray-500'
               }`}>
                 <MapPin className="w-4 h-4" />
               </div>
               <div className="flex-1">
-                <div className={`font-medium text-sm ${selectedLocationId === loc.id ? 'text-[#6B7F3A]' : 'text-gray-900'}`}>
-                  {loc.name}
+                <div className="flex items-center gap-2">
+                  <span className={`font-medium text-sm ${
+                    loc.comingSoon ? 'text-gray-400' : selectedLocationId === loc.id ? 'text-[#6B7F3A]' : 'text-gray-900'
+                  }`}>
+                    {loc.name}
+                  </span>
+                  {loc.comingSoon && (
+                    <span className="text-[10px] font-bold bg-amber-100 text-amber-600 px-1.5 py-0.5 rounded-full">
+                      Coming Soon
+                    </span>
+                  )}
                 </div>
                 <div className="text-xs text-gray-400">{loc.address}, {loc.addressLine2}</div>
               </div>
-              {selectedLocationId === loc.id && (
+              {selectedLocationId === loc.id && !loc.comingSoon && (
                 <div className="w-2 h-2 rounded-full bg-[#6B7F3A]" />
               )}
             </button>

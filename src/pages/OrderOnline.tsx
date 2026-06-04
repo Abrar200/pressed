@@ -26,6 +26,9 @@ const OrderOnline: React.FC = () => {
     window.open(loc.orderUrl, '_blank', 'noopener,noreferrer');
   };
 
+  // Only open (non-coming-soon) locations for the "call to order" section
+  const openLocations = locations.filter(l => !l.comingSoon);
+
   return (
     <div>
 
@@ -35,7 +38,7 @@ const OrderOnline: React.FC = () => {
           <span className="text-[#6B7F3A] font-semibold text-sm uppercase tracking-wider">Order</span>
           <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mt-2">Order Online</h1>
           <p className="text-gray-500 text-lg mt-3 max-w-xl">
-            Choose your location and order ahead through Square for fast pickup. Skip the queue and have your panini ready when you arrive.
+            Order ahead through Square for fast pickup. Skip the queue and have your panini ready when you arrive.
           </p>
         </div>
       </div>
@@ -46,7 +49,7 @@ const OrderOnline: React.FC = () => {
           <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">How It Works</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
             {[
-              { icon: MapPin, step: '1', title: 'Choose Location', desc: 'Select which store you\'d like to order from' },
+              { icon: MapPin, step: '1', title: 'Visit Myer Centre', desc: 'Find us at Myer Centre, Rundle Mall UG Level' },
               { icon: Utensils, step: '2', title: 'Order on Square', desc: 'Browse the menu and place your order online' },
               { icon: ShoppingBag, step: '3', title: 'Pick Up Fresh', desc: 'Collect your order when it\'s ready — no waiting' },
             ].map((s, i) => (
@@ -71,73 +74,105 @@ const OrderOnline: React.FC = () => {
             {locations.map(loc => (
               <div
                 key={loc.id}
-                className="bg-white rounded-2xl border-2 border-gray-100 overflow-hidden hover:border-[#6B7F3A]/30 hover:shadow-xl transition-all group"
+                className={`rounded-2xl border-2 overflow-hidden transition-all group ${
+                  loc.comingSoon
+                    ? 'border-gray-100 bg-gray-50 opacity-80'
+                    : 'border-gray-100 hover:border-[#6B7F3A]/30 hover:shadow-xl bg-white'
+                }`}
               >
                 {/* Location Image */}
                 <div className="relative h-48 overflow-hidden">
                   <img
                     src={loc.image}
                     alt={loc.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className={`w-full h-full object-cover transition-transform duration-500 ${loc.comingSoon ? '' : 'group-hover:scale-105'}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
-                    <h3 className="text-xl font-bold text-white">{loc.name}</h3>
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-xl font-bold text-white">{loc.name}</h3>
+                      {loc.comingSoon && (
+                        <span className="bg-amber-400 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full">
+                          Coming Soon
+                        </span>
+                      )}
+                    </div>
                     <p className="text-white/80 text-sm mt-0.5">{loc.address}</p>
                   </div>
                 </div>
 
                 {/* Location Details */}
                 <div className="p-6">
-                  <div className="space-y-3 mb-6">
-                    <div className="flex items-center gap-3">
-                      <MapPin className="w-4 h-4 text-[#6B7F3A] flex-shrink-0" />
-                      <span className="text-gray-600 text-sm">{loc.address}, {loc.addressLine2}</span>
+                  {loc.comingSoon ? (
+                    <div className="space-y-3 mb-6">
+                      <div className="flex items-center gap-3">
+                        <MapPin className="w-4 h-4 text-gray-400 flex-shrink-0" />
+                        <span className="text-gray-500 text-sm">{loc.address}, {loc.addressLine2}</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Clock className="w-4 h-4 text-gray-400 flex-shrink-0" />
+                        <span className="text-gray-400 text-sm italic">Opening hours to be announced</span>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Clock className="w-4 h-4 text-[#6B7F3A] flex-shrink-0" />
-                      <span className="text-gray-600 text-sm">Today: {getTodayHours(loc)}</span>
+                  ) : (
+                    <div className="space-y-3 mb-6">
+                      <div className="flex items-center gap-3">
+                        <MapPin className="w-4 h-4 text-[#6B7F3A] flex-shrink-0" />
+                        <span className="text-gray-600 text-sm">{loc.address}, {loc.addressLine2}</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Clock className="w-4 h-4 text-[#6B7F3A] flex-shrink-0" />
+                        <span className="text-gray-600 text-sm">Today: {getTodayHours(loc)}</span>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Phone className="w-4 h-4 text-[#6B7F3A] flex-shrink-0" />
+                        <a href={`tel:${loc.phone}`} className="text-gray-600 text-sm hover:text-[#6B7F3A] transition-colors">
+                          {loc.phoneFormatted}
+                        </a>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Phone className="w-4 h-4 text-[#6B7F3A] flex-shrink-0" />
-                      <a href={`tel:${loc.phone}`} className="text-gray-600 text-sm hover:text-[#6B7F3A] transition-colors">
-                        {loc.phoneFormatted}
-                      </a>
-                    </div>
-                  </div>
+                  )}
 
-                  {/* Order on Square Button */}
-                  <button
-                    onClick={() => handleOrderClick(loc)}
-                    className="w-full py-4 bg-[#6B7F3A] text-white font-bold rounded-xl hover:bg-[#5a6d30] transition-all flex items-center justify-center gap-3 group/btn"
-                  >
-                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth="2"/>
-                      <rect x="8" y="8" width="8" height="8" rx="1.5" fill="currentColor"/>
-                    </svg>
-                    Order on Square
-                    <ExternalLink className="w-4 h-4 opacity-60 group-hover/btn:opacity-100 transition-opacity" />
-                  </button>
+                  {loc.comingSoon ? (
+                    <div className="w-full py-4 bg-gray-200 text-gray-400 font-bold rounded-xl flex items-center justify-center gap-3 cursor-default">
+                      Coming Soon
+                    </div>
+                  ) : (
+                    <>
+                      {/* Order on Square Button */}
+                      <button
+                        onClick={() => handleOrderClick(loc)}
+                        className="w-full py-4 bg-[#6B7F3A] text-white font-bold rounded-xl hover:bg-[#5a6d30] transition-all flex items-center justify-center gap-3 group/btn"
+                      >
+                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth="2"/>
+                          <rect x="8" y="8" width="8" height="8" rx="1.5" fill="currentColor"/>
+                        </svg>
+                        Order on Square
+                        <ExternalLink className="w-4 h-4 opacity-60 group-hover/btn:opacity-100 transition-opacity" />
+                      </button>
 
-                  {/* Secondary actions */}
-                  <div className="grid grid-cols-2 gap-3 mt-3">
-                    <a
-                      href={`tel:${loc.phone}`}
-                      className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-medium hover:border-[#6B7F3A] hover:text-[#6B7F3A] transition-colors"
-                    >
-                      <Phone className="w-3.5 h-3.5" />
-                      Call to Order
-                    </a>
-                    <a
-                      href={loc.directionsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-medium hover:border-[#6B7F3A] hover:text-[#6B7F3A] transition-colors"
-                    >
-                      <MapPin className="w-3.5 h-3.5" />
-                      Directions
-                    </a>
-                  </div>
+                      {/* Secondary actions */}
+                      <div className="grid grid-cols-2 gap-3 mt-3">
+                        <a
+                          href={`tel:${loc.phone}`}
+                          className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-medium hover:border-[#6B7F3A] hover:text-[#6B7F3A] transition-colors"
+                        >
+                          <Phone className="w-3.5 h-3.5" />
+                          Call to Order
+                        </a>
+                        <a
+                          href={loc.directionsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-gray-600 text-sm font-medium hover:border-[#6B7F3A] hover:text-[#6B7F3A] transition-colors"
+                        >
+                          <MapPin className="w-3.5 h-3.5" />
+                          Directions
+                        </a>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             ))}
@@ -195,7 +230,7 @@ const OrderOnline: React.FC = () => {
                 Give us a ring and we'll have your order ready when you arrive.
               </p>
               <div className="flex flex-wrap gap-3 mt-4">
-                {locations.map(loc => (
+                {openLocations.map(loc => (
                   <a
                     key={loc.id}
                     href={`tel:${loc.phone}`}
@@ -247,7 +282,7 @@ const OrderOnline: React.FC = () => {
                     className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:border-[#6B7F3A] focus:ring-1 focus:ring-[#6B7F3A]/20 transition-colors"
                   >
                     <option value="">Select location</option>
-                    {locations.map(loc => (
+                    {openLocations.map(loc => (
                       <option key={loc.id} value={loc.id}>{loc.name}</option>
                     ))}
                   </select>

@@ -138,34 +138,22 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Location 2 - Tea Tree Plaza */}
+          {/* Location 2 - Tea Tree Plaza (Coming Soon) */}
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-gray-400 mb-4">{locations[1].name}</h4>
+            <div className="flex items-center gap-2 mb-4">
+              <h4 className="text-sm font-bold uppercase tracking-wider text-gray-400">{locations[1].name}</h4>
+              <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 px-2 py-0.5 rounded-full">
+                Coming Soon
+              </span>
+            </div>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-[#6B7F3A] mt-0.5 flex-shrink-0" />
                 <span className="text-gray-300 text-sm">{locations[1].address}<br />{locations[1].addressLine2}</span>
               </li>
-              <li>
-                <a href={`tel:${locations[1].phone}`} className="flex items-center gap-3 text-gray-300 hover:text-[#6B7F3A] transition-colors text-sm">
-                  <Phone className="w-4 h-4 text-[#6B7F3A] flex-shrink-0" />
-                  {locations[1].phoneFormatted}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${locations[1].email}`} className="flex items-center gap-3 text-gray-300 hover:text-[#6B7F3A] transition-colors text-sm">
-                  <Mail className="w-4 h-4 text-[#6B7F3A] flex-shrink-0" />
-                  {locations[1].email}
-                </a>
-              </li>
               <li className="flex items-start gap-3">
                 <Clock className="w-4 h-4 text-[#6B7F3A] mt-0.5 flex-shrink-0" />
-                <div className="text-sm">
-                  <div className="text-gray-300">Mon–Wed: {locations[1].hours[0].hours}</div>
-                  <div className="text-gray-300">Thu–Fri: {locations[1].hours[3].hours}</div>
-                  <div className="text-gray-300">Sat: {locations[1].hours[5].hours}</div>
-                  <div className="text-gray-300">Sun: {locations[1].hours[6].hours}</div>
-                </div>
+                <span className="text-gray-400 text-sm italic">Opening soon — stay tuned!</span>
               </li>
             </ul>
           </div>

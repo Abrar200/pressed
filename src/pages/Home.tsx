@@ -41,14 +41,14 @@ const Home: React.FC = () => {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full mb-6">
               <span className="w-2 h-2 bg-[#6B7F3A] rounded-full animate-pulse" />
-              <span className="text-white/90 text-sm font-medium">Now Open — 2 Locations in Adelaide</span>
+              <span className="text-white/90 text-sm font-medium">Now Open — Myer Centre, Adelaide</span>
             </div>
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.1] tracking-tight">
               Stay Fresh.<br />
               <span className="text-[#A3B86C]">Stay Pressed.</span>
             </h1>
             <p className="text-lg sm:text-xl text-white/80 mt-6 max-w-lg leading-relaxed">
-              Adelaide's best paninis — made to order with premium local produce and artisan bread. Two locations, one obsession.
+              Adelaide's best paninis — made to order with premium local produce and artisan bread. Myer Centre open now, Tea Tree Plaza coming soon.
             </p>
 
             <div className="flex flex-wrap gap-4 mt-8">
@@ -107,8 +107,8 @@ const Home: React.FC = () => {
               {
                 icon: MapPin,
                 step: '01',
-                title: 'Pick Your Location',
-                desc: 'Choose between our Myer Centre or Tea Tree Plaza store.',
+                title: 'Visit Myer Centre',
+                desc: 'Find us at Myer Centre, Rundle Mall UG Level, in the heart of Adelaide CBD.',
               },
               {
                 icon: SlidersHorizontal,
@@ -167,7 +167,7 @@ const Home: React.FC = () => {
                 Feeding a crew?
               </h2>
               <p className="text-gray-600 text-lg leading-relaxed mb-6">
-                From office lunches to birthday parties, our catering platters are the easiest way to feed a crowd. Available from both our Myer Centre and Tea Tree Plaza locations.
+                From office lunches to birthday parties, our catering platters are the easiest way to feed a crowd. Available from our Myer Centre location.
               </p>
 
               <ul className="space-y-3 mb-8">
@@ -274,30 +274,37 @@ const Home: React.FC = () => {
       </section>
 
 
-      {/* LOCATIONS PREVIEW - Both Locations Always Visible */}
+      {/* LOCATIONS PREVIEW */}
       <section className="py-20 sm:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-[#6B7F3A] font-semibold text-sm uppercase tracking-wider">Find Us</span>
             <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mt-2">Visit Pressed.</h2>
-            <p className="text-gray-500 mt-3">Two locations, same great press. Find the one nearest you.</p>
+            <p className="text-gray-500 mt-3">Open now at Myer Centre. Tea Tree Plaza opening soon.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {locations.map(loc => (
               <div
                 key={loc.id}
-                className="rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all group"
+                className={`rounded-2xl border overflow-hidden transition-all group ${
+                  loc.comingSoon ? 'border-gray-200 opacity-80' : 'border-gray-200 hover:shadow-lg'
+                }`}
               >
                 <div className="relative h-48 overflow-hidden">
                   <img
                     src={loc.image}
                     alt={loc.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className={`w-full h-full object-cover transition-transform duration-500 ${loc.comingSoon ? '' : 'group-hover:scale-105'}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                  <div className="absolute bottom-4 left-4">
+                  <div className="absolute bottom-4 left-4 flex items-center gap-2">
                     <h3 className="text-xl font-bold text-white">{loc.name}</h3>
+                    {loc.comingSoon && (
+                      <span className="bg-amber-400 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full">
+                        Coming Soon
+                      </span>
+                    )}
                   </div>
                 </div>
                 <div className="p-6">
@@ -306,39 +313,55 @@ const Home: React.FC = () => {
                       <MapPin className="w-4 h-4 text-[#6B7F3A] flex-shrink-0" />
                       <span className="text-gray-600 text-sm">{loc.address}, {loc.addressLine2}</span>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Phone className="w-4 h-4 text-[#6B7F3A] flex-shrink-0" />
-                      <a href={`tel:${loc.phone}`} className="text-gray-600 text-sm hover:text-[#6B7F3A] transition-colors">
-                        {loc.phoneFormatted}
+                    {!loc.comingSoon && (
+                      <>
+                        <div className="flex items-center gap-3">
+                          <Phone className="w-4 h-4 text-[#6B7F3A] flex-shrink-0" />
+                          <a href={`tel:${loc.phone}`} className="text-gray-600 text-sm hover:text-[#6B7F3A] transition-colors">
+                            {loc.phoneFormatted}
+                          </a>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <Clock className="w-4 h-4 text-[#6B7F3A] flex-shrink-0" />
+                          <span className="text-gray-600 text-sm">
+                            Today: {getTodayHours(loc)}
+                          </span>
+                        </div>
+                      </>
+                    )}
+                    {loc.comingSoon && (
+                      <div className="flex items-center gap-3">
+                        <Clock className="w-4 h-4 text-gray-400 flex-shrink-0" />
+                        <span className="text-gray-400 text-sm italic">Opening hours to be announced</span>
+                      </div>
+                    )}
+                  </div>
+                  {loc.comingSoon ? (
+                    <div className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gray-100 text-gray-400 font-semibold text-sm cursor-default">
+                      Opening Soon — Stay Tuned!
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-3">
+                      <a
+                        href={loc.directionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border-2 border-[#6B7F3A] text-[#6B7F3A] font-semibold text-sm hover:bg-[#6B7F3A] hover:text-white transition-colors"
+                      >
+                        <Navigation className="w-4 h-4" />
+                        Directions
+                      </a>
+                      <a
+                        href={loc.orderUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#6B7F3A] text-white font-semibold text-sm hover:bg-[#5a6d30] transition-colors"
+                      >
+                        <SquareIcon className="w-4 h-4" />
+                        Order
                       </a>
                     </div>
-                    <div className="flex items-center gap-3">
-                      <Clock className="w-4 h-4 text-[#6B7F3A] flex-shrink-0" />
-                      <span className="text-gray-600 text-sm">
-                        Today: {getTodayHours(loc)}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <a
-                      href={loc.directionsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border-2 border-[#6B7F3A] text-[#6B7F3A] font-semibold text-sm hover:bg-[#6B7F3A] hover:text-white transition-colors"
-                    >
-                      <Navigation className="w-4 h-4" />
-                      Directions
-                    </a>
-                    <a
-                      href={loc.orderUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#6B7F3A] text-white font-semibold text-sm hover:bg-[#5a6d30] transition-colors"
-                    >
-                      <SquareIcon className="w-4 h-4" />
-                      Order
-                    </a>
-                  </div>
+                  )}
                 </div>
               </div>
             ))}

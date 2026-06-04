@@ -14,6 +14,7 @@ export interface Location {
   lng: number;
   hours: { day: string; hours: string }[];
   image: string;
+  comingSoon?: boolean;
 }
 
 export const locations: Location[] = [
@@ -30,7 +31,6 @@ export const locations: Location[] = [
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3271.35977338129!2d138.5980757758029!3d-34.922512972841616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ab0ced5d837059b%3A0xc8ed4a819978d1dd!2sMyer%20Centre%20Adelaide!5e0!3m2!1sen!2sau!4v1780244128360!5m2!1sen!2sau',
     directionsUrl: 'https://maps.google.com/?q=Myer+Centre+Rundle+Mall+Adelaide+SA+5000',
     orderUrl: 'https://pressed-myer-centre.square.site',
-
     lat: -34.9229,
     lng: 138.6027,
     image: 'https://d64gsuwffb70l.cloudfront.net/699da0d3c1cface47b7cb493_1773395015741_f4c864c1.png',
@@ -57,7 +57,6 @@ export const locations: Location[] = [
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3274.9939285411415!2d138.68959407579888!3d-34.83124517287351!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ab0b5aedcfe3ef1%3A0x17b4c91c71530ea6!2sWestfield%20Tea%20Tree%20Plaza!5e0!3m2!1sen!2sau!4v1780244178048!5m2!1sen!2sau',
     directionsUrl: 'https://maps.google.com/?q=Tea+Tree+Plaza+Westfield+1020+North+East+Road+Modbury+SA+5092',
     orderUrl: 'https://pressed-tea-tree-plaza.square.site',
-
     lat: -34.8329,
     lng: 138.6830,
     image: 'https://d64gsuwffb70l.cloudfront.net/699da0d3c1cface47b7cb493_1773394968667_44dcbed2.jpg',
@@ -70,12 +69,13 @@ export const locations: Location[] = [
       { day: 'Saturday', hours: '9:00am – 5:00pm' },
       { day: 'Sunday', hours: '10:00am – 4:00pm' },
     ],
+    comingSoon: true,
   },
 ];
 
 // Combined map showing both locations
 export const combinedMapUrl =
-  'https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d50000!2d138.64!3d-34.88!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sMyer+Centre+Adelaide+Tea+Tree+Plaza+Modbury!5e0!3m2!1sen!2sau!4v1700000000002!5m2!1sen!2sau';
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3271.35977338129!2d138.5980757758029!3d-34.922512972841616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ab0ced5d837059b%3A0xc8ed4a819978d1dd!2sMyer%20Centre%20Adelaide!5e0!3m2!1sen!2sau!4v1780244128360!5m2!1sen!2sau';
 
 export const getLocationById = (id: string): Location | undefined =>
   locations.find(l => l.id === id);
